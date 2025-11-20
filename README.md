@@ -1,4 +1,4 @@
-# Persona Press Tester
+# Persona Pulse
 
 **Test your press releases, headlines, and marketing messages before you publish them.**
 
@@ -8,7 +8,7 @@ Predict how your target audience will react to your content using AI-powered syn
 
 ## Why This Matters
 
-Every press release, product announcement, or marketing message you send can either build trust or create confusion. Traditional testing is expensive, slow, and often happens too late. **Persona Press Tester** lets you:
+Every press release, product announcement, or marketing message you send can either build trust or create confusion. Traditional testing is expensive, slow, and often happens too late. **Persona Pulse** lets you:
 
 - **Test content instantly** - Get feedback in minutes, not weeks
 - **Save money** - Avoid costly focus groups and surveys for initial testing

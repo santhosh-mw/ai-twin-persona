@@ -124,3 +124,40 @@ export async function researchSocialSentiment(
     return '';
   }
 }
+
+export async function researchSimilarPosts(content: string): Promise<string> {
+  console.log('[Web Search] Researching similar posts and reactions');
+  
+  try {
+    // Extract key topics/keywords from content
+    const topic = content.length > 150 ? content.substring(0, 150) + '...' : content;
+    
+    const prompt = `Search for similar posts, announcements, or press releases related to: "${topic}"
+
+Find real social media reactions and comments from platforms like Twitter, LinkedIn, Facebook, Reddit, and Instagram.
+
+**REQUIRED OUTPUT:**
+Return a JSON array of actual reactions/comments found, with this structure:
+[
+  {
+    "platform": "twitter|linkedin|facebook|reddit|instagram",
+    "comment": "The actual comment text found",
+    "sentiment": "positive|neutral|negative",
+    "source": "Brief context about where this was found (optional)"
+  }
+]
+
+Include 5-10 diverse reactions showing different perspectives. Focus on real, authentic comments that people have made about similar topics.`;
+
+    const systemPrompt = 'You are a social media research analyst. Find real, authentic social media reactions to similar posts and announcements. Return only valid JSON array.';
+    
+    const result = await generateCompletion(prompt, systemPrompt, true);
+    
+    console.log('[Web Search] Similar posts research completed');
+    
+    return result;
+  } catch (error) {
+    console.error('[Web Search] Similar posts research failed:', error);
+    return '[]';
+  }
+}

@@ -53,6 +53,12 @@ export interface Persona {
   biasMitigation?: string;
 }
 
+export interface SocialMediaComment {
+  platform: 'twitter' | 'linkedin' | 'facebook' | 'reddit' | 'instagram';
+  comment: string;
+  sentiment: 'positive' | 'neutral' | 'negative';
+}
+
 export interface PersonaResponse {
   personaId: string;
   personaName: string;
@@ -61,6 +67,14 @@ export interface PersonaResponse {
   predictedMisreads: string[];
   concerns: string[];
   predictedAction?: 'purchase' | 'ignore' | 'share_skepticism' | 'further_research';
+  socialMediaComments?: SocialMediaComment[];
+}
+
+export interface SimilarPostReaction {
+  platform: 'twitter' | 'linkedin' | 'facebook' | 'reddit' | 'instagram';
+  comment: string;
+  sentiment: 'positive' | 'neutral' | 'negative';
+  source?: string;
 }
 
 export interface PanelVerdict {
@@ -69,6 +83,7 @@ export interface PanelVerdict {
   riskNotes: string[];
   responses: PersonaResponse[];
   personas?: Persona[]; // Include personas for display
+  similarPostReactions?: SimilarPostReaction[]; // Real reactions from web research
 }
 
 export interface ComparisonResult {

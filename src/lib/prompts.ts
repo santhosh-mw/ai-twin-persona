@@ -319,7 +319,21 @@ Return **ONLY** the XML/JSON structure:
   "reasoning": "Write a verbose, natural 5-8 sentence explanation of your reaction. Write as if you're the persona thinking out loud. Reference your personality traits and behavioral tendencies naturally through your thought process, not with formulas. Show nuance, internal conflict, and specific concerns. Make it conversational and human.",
   "predictedMisreads": ["Specific conceptual misunderstanding due to high cognitive load or ambiguous jargon - explain in natural language"],
   "concerns": ["A specific, financially anchored fear OR a fear of social ridicule/isolation - be detailed and specific"],
-  "predictedAction": "purchase|ignore|share_skepticism|further_research"
+  "predictedAction": "purchase|ignore|share_skepticism|further_research",
+  "socialMediaComments": [
+    {
+      "platform": "twitter|linkedin|facebook|reddit|instagram",
+      "comment": "A realistic social media comment this persona would post - should be authentic, match their personality, and be 1-2 sentences max. Use the platform's typical style (Twitter: concise, LinkedIn: professional, Facebook: casual, Reddit: detailed, Instagram: visual/emoji-rich).",
+      "sentiment": "positive|neutral|negative"
+    }
+  ]
+}
+
+**IMPORTANT:** Generate 2-3 social media comments across different platforms (Twitter, LinkedIn, Facebook, Reddit, Instagram) that this persona would realistically post based on their reaction. Each comment should:
+- Match the persona's personality and reaction
+- Use the platform's typical style and length
+- Be authentic and natural, not generic
+- Reflect their sentiment (positive/neutral/negative)
 }
 </response>`;
   },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Persona Press Tester',
+  title: 'Persona Pulse',
   description: 'Test press releases against synthetic personas',
 };
 

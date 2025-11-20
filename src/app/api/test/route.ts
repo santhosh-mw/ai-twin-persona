@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateCompletion, researchSocialSentiment } from '@/lib/openai';
+import { generateCompletion, researchSocialSentiment, researchSimilarPosts } from '@/lib/openai';
 import { getCollection } from '@/lib/mongodb';
-import { Persona, PersonaResponse, PanelVerdict } from '@/lib/types';
+import { Persona, PersonaResponse, PanelVerdict, SimilarPostReaction } from '@/lib/types';
 import { PROMPTS, SYSTEM_PROMPTS } from '@/lib/prompts';
 
 export async function POST(req: NextRequest) {
@@ -15,13 +15,31 @@ export async function POST(req: NextRequest) {
     // Gather social sentiment research once before testing personas (if enabled)
     const socialSentiment = useWebSearch ? await gatherSocialSentiment(content) : '';
     
+    // Research similar posts and reactions from web (if enabled)
+    let similarPostReactions: SimilarPostReaction[] = [];
+    if (useWebSearch) {
+      try {
+        const similarPostsData = await researchSimilarPosts(content);
+        try {
+          const parsed = JSON.parse(similarPostsData);
+          if (Array.isArray(parsed)) {
+            similarPostReactions = parsed;
+          }
+        } catch (e) {
+          console.error('Failed to parse similar posts data:', e);
+        }
+      } catch (error) {
+        console.error('Failed to research similar posts:', error);
+      }
+    }
+    
     // Test all personas in parallel - rate limiting in generateCompletion() manages API limits
     // Works for both single persona and panel testing
     const responses: PersonaResponse[] = await Promise.all(
       personas.map((persona: Persona) => testPersona(content, persona, socialSentiment))
     );
     
-    const verdict = calculateVerdict(responses, personas);
+    const verdict = calculateVerdict(responses, personas, similarPostReactions);
     
     // Save result to MongoDB
     if (saveResult) {
@@ -116,6 +134,7 @@ async function testPersona(content: string, persona: Persona, socialSentiment?: 
       predictedMisreads: parsed.predictedMisreads || [],
       concerns: parsed.concerns || [],
       predictedAction: parsed.predictedAction || 'ignore',
+      socialMediaComments: parsed.socialMediaComments || [],
     };
   } catch (error) {
     console.error('Failed to parse persona response:', error, response);
@@ -130,7 +149,7 @@ async function testPersona(content: string, persona: Persona, socialSentiment?: 
   }
 }
 
-function calculateVerdict(responses: PersonaResponse[], personas: Persona[]): PanelVerdict {
+function calculateVerdict(responses: PersonaResponse[], personas: Persona[], similarPostReactions: SimilarPostReaction[] = []): PanelVerdict {
   const positive = responses.filter(r => r.reaction === 'positive').length;
   const acceptanceRate = (positive / responses.length) * 100;
   
@@ -145,6 +164,7 @@ function calculateVerdict(responses: PersonaResponse[], personas: Persona[]): Pa
     confusionThemes,
     riskNotes,
     responses,
-    personas
+    personas,
+    similarPostReactions
   };
 }

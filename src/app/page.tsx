@@ -31,7 +31,7 @@ export default function Home() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Persona Press Tester
+                Persona Pulse
               </h1>
               <p className="text-gray-700 text-lg">
                 Generate synthetic personas, test content, and predict audience reactions
