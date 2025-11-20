@@ -209,8 +209,8 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
   };
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow-xl border border-purple-100 hover:shadow-2xl transition-shadow duration-300">
-      <h2 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-300">
+      <h2 className="text-xl font-bold mb-4 text-gray-900">
         Build Your Panel
       </h2>
 
@@ -220,8 +220,8 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
           onClick={() => setCreationMode('template')}
           className={`flex-1 px-4 py-2 rounded-md transition-all duration-300 font-medium ${
             creationMode === 'template'
-              ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-              : 'bg-transparent text-gray-700 hover:bg-gray-200'
+              ? 'bg-aqua text-white shadow-sm'
+              : 'bg-transparent text-gray-700 hover:bg-gray-100'
           }`}
         >
           Use Templates
@@ -230,8 +230,8 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
           onClick={() => setCreationMode('text')}
           className={`flex-1 px-4 py-2 rounded-md transition-all duration-300 font-medium ${
             creationMode === 'text'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
-              : 'bg-transparent text-gray-700 hover:bg-gray-200'
+              ? 'bg-aqua text-white shadow-sm'
+              : 'bg-transparent text-gray-700 hover:bg-gray-100'
           }`}
         >
           Describe Persona
@@ -241,12 +241,12 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
       <div className="space-y-4">
         {/* Text-based Creation Mode */}
         {creationMode === 'text' && (
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-lg border-2 border-purple-200">
+          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
             <label className="block text-sm font-medium mb-2 text-gray-800">
               Describe Your Persona
             </label>
             <textarea
-              className="w-full p-3 border rounded-lg h-32 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full p-3 border border-gray-300 rounded-lg h-32 text-sm focus:ring-2 focus:ring-aqua focus:border-aqua"
               placeholder="Example: A 35-year-old marketing manager living in San Francisco. Tech-savvy, values sustainability, active on LinkedIn and Twitter. High income, bachelor's degree, politically moderate. Loves trying new products but skeptical of marketing claims. Family with two kids..."
               value={textDescription}
               onChange={(e) => {
@@ -260,7 +260,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
             <button
               onClick={handleAnalyzeText}
               disabled={analyzing || !textDescription.trim()}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 disabled:from-gray-400 disabled:to-gray-400 transition-all duration-300"
+              className="w-full bg-aqua text-white py-2 px-4 rounded-lg font-semibold hover:bg-aqua-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300"
             >
               {analyzing ? (
                 <span className="flex items-center justify-center gap-2">
@@ -300,7 +300,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
                   onClick={() => toggleSegment(template.id)}
                   className={`w-full p-3 text-left rounded-lg transition-all ${
                     selectedSegments.includes(template.id)
-                      ? 'bg-gradient-to-r from-blue-100 to-purple-100 border-2 border-blue-500'
+                      ? 'bg-aqua-50 border-2 border-aqua'
                       : 'bg-gray-50 border border-gray-300 hover:bg-gray-100'
                   }`}
                 >
@@ -326,7 +326,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
                 onClick={() => togglePersonality(trait.id)}
                 className={`p-2 text-xs rounded text-left transition-colors ${
                   knobs.personalityMix?.includes(trait.id)
-                    ? 'bg-blue-100 border-2 border-blue-500'
+                    ? 'bg-aqua-50 border-2 border-aqua'
                     : 'bg-gray-50 border border-gray-300 hover:bg-gray-100'
                 }`}
                 title={trait.description}
@@ -521,8 +521,8 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
                 }}
                 className={`px-3 py-1 text-xs rounded transition-all ${
                   personaMode === 'single'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-transparent text-gray-700 hover:bg-gray-200'
+                    ? 'bg-aqua text-white shadow-sm'
+                    : 'bg-transparent text-gray-700 hover:bg-gray-100'
                 }`}
               >
                 Single Persona
@@ -535,8 +535,8 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
                 }}
                 className={`px-3 py-1 text-xs rounded transition-all ${
                   personaMode === 'panel'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-transparent text-gray-700 hover:bg-gray-200'
+                    ? 'bg-aqua text-white shadow-sm'
+                    : 'bg-transparent text-gray-700 hover:bg-gray-100'
                 }`}
               >
                 Panel ({count})
@@ -558,7 +558,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
             </div>
           )}
           {personaMode === 'single' && (
-            <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-800">
+            <div className="mt-2 p-2 bg-aqua-50 border border-aqua-200 rounded text-xs text-aqua-800">
               <p>✓ Single persona mode - Generate one detailed persona for focused testing</p>
             </div>
           )}
@@ -567,7 +567,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
         <button
           onClick={handleGenerate}
           disabled={loading || !knobs.personalityMix?.length || (creationMode === 'template' && selectedSegments.length === 0) || (creationMode === 'text' && !textDescription.trim())}
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-400 transition-all duration-300 transform hover:scale-105 disabled:scale-100 shadow-lg hover:shadow-xl relative overflow-hidden group"
+          className="w-full bg-aqua text-white py-3 px-4 rounded-lg font-semibold hover:bg-aqua-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden group"
         >
           {loading && (
             <span className="absolute inset-0 shimmer-bg"></span>
@@ -610,7 +610,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
         {generatedPersonas.length > 0 && (
           <button
             onClick={() => setShowSaveModal(true)}
-            className="w-full mt-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-green-700 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+            className="w-full mt-4 bg-aqua text-white py-2 px-4 rounded-lg font-semibold hover:bg-aqua-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
@@ -639,7 +639,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
               </label>
               <input
                 type="text"
-                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aqua focus:border-aqua"
                 placeholder={personaMode === 'single' ? "e.g., Sarah Chen - Marketing Manager" : "e.g., Tech Early Adopters - Q1 2025"}
                 value={panelName}
                 onChange={(e) => setPanelName(e.target.value)}
@@ -660,7 +660,7 @@ export default function PersonaBuilder({ onPersonasGenerated }: Props) {
               <button
                 onClick={handleSavePanel}
                 disabled={saving || !panelName.trim()}
-                className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-400 transition-all duration-300"
+                className="flex-1 bg-aqua text-white py-2 px-4 rounded-lg font-semibold hover:bg-aqua-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>

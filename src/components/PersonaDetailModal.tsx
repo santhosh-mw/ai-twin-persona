@@ -19,7 +19,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-t-2xl text-white relative">
+        <div className="bg-aqua p-6 rounded-t-2xl text-white relative">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 text-white hover:bg-white hover:bg-opacity-20 rounded-full p-2 transition-all"
@@ -35,7 +35,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
             </div>
             <div>
               <h2 className="text-3xl font-bold">{persona.fullName}</h2>
-              <p className="text-blue-100 text-lg">{persona.occupation}</p>
+              <p className="text-white text-opacity-90 text-lg">{persona.occupation}</p>
             </div>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
                 return trait ? (
                   <span 
                     key={traitId}
-                    className="px-3 py-1 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 rounded-full text-sm font-medium border border-blue-200"
+                    className="px-3 py-1 bg-aqua-50 text-aqua-800 rounded-full text-sm font-medium border border-aqua-200"
                   >
                     {trait.name}
                   </span>
@@ -77,7 +77,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
-                    className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-500"
+                    className="bg-aqua h-2 rounded-full transition-all duration-500"
                     style={{ width: `${persona.behavior.riskTolerance * 100}%` }}
                   />
                 </div>
@@ -90,7 +90,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
-                    className="bg-gradient-to-r from-green-500 to-emerald-500 h-2 rounded-full transition-all duration-500"
+                    className="bg-green-600 h-2 rounded-full transition-all duration-500"
                     style={{ width: `${persona.behavior.conformity * 100}%` }}
                   />
                 </div>
@@ -103,7 +103,7 @@ export default function PersonaDetailModal({ persona, onClose }: Props) {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
-                    className="bg-gradient-to-r from-pink-500 to-orange-500 h-2 rounded-full transition-all duration-500"
+                    className="bg-purple h-2 rounded-full transition-all duration-500"
                     style={{ width: `${persona.behavior.noveltySeeking * 100}%` }}
                   />
                 </div>

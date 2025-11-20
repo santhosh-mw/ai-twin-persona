@@ -72,19 +72,19 @@ export default function SavedPanels({ onLoadPanel, currentPersonas }: Props) {
 
   if (loading) {
     return (
-      <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-white/20">
+      <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
         <div className="animate-pulse">Loading saved panels...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-white/20">
+    <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold text-gray-900">Saved Panels & Personas</h2>
         <button
           onClick={fetchPanels}
-          className="text-sm text-blue-600 hover:text-blue-700"
+          className="text-sm text-aqua hover:text-aqua-600"
         >
           🔄 Refresh
         </button>
@@ -101,10 +101,10 @@ export default function SavedPanels({ onLoadPanel, currentPersonas }: Props) {
             return (
               <div
                 key={panel._id}
-                className={`p-3 rounded-xl border transition-all ${
+                className={`p-3 rounded-lg border transition-all ${
                   isActive 
-                    ? 'bg-blue-50 border-blue-300 shadow-md' 
-                    : 'bg-white/80 border-gray-200 hover:shadow-md'
+                    ? 'bg-aqua-50 border-aqua shadow-sm' 
+                    : 'bg-white border-gray-200 hover:shadow-sm'
                 }`}
               >
                 <div className="flex justify-between items-start mb-2">
@@ -117,7 +117,7 @@ export default function SavedPanels({ onLoadPanel, currentPersonas }: Props) {
                         </span>
                       )}
                       {isActive && (
-                        <span className="px-2 py-0.5 bg-blue-500 text-white text-xs rounded-full">
+                        <span className="px-2 py-0.5 bg-aqua text-white text-xs rounded-full">
                           Active
                         </span>
                       )}
@@ -135,8 +135,8 @@ export default function SavedPanels({ onLoadPanel, currentPersonas }: Props) {
                       isActive
                         ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                         : isLoading
-                        ? 'bg-blue-400 text-white cursor-wait'
-                        : 'bg-blue-500 text-white hover:bg-blue-600'
+                        ? 'bg-aqua-400 text-white cursor-wait'
+                        : 'bg-aqua text-white hover:bg-aqua-600'
                     }`}
                   >
                     {isLoading ? 'Loading...' : isActive ? 'Active' : 'Load'}

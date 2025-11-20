@@ -52,8 +52,8 @@ export default function ContentTester({ personas, onTestComplete }: Props) {
   };
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow-xl border border-green-100 hover:shadow-2xl transition-shadow duration-300">
-      <h2 className="text-xl font-bold mb-4 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-300">
+      <h2 className="text-xl font-bold mb-4 text-gray-900">
         Test Your Content
       </h2>
       
@@ -73,7 +73,7 @@ export default function ContentTester({ personas, onTestComplete }: Props) {
         <button
           onClick={handleTest}
           disabled={testing || !content.trim() || personas.length === 0}
-          className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-400 transition-all duration-300 transform hover:scale-105 disabled:scale-100 shadow-lg hover:shadow-xl relative overflow-hidden"
+          className="w-full bg-aqua text-white py-3 px-4 rounded-lg font-semibold hover:bg-aqua-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden"
         >
           {testing && (
             <span className="absolute inset-0 shimmer-bg"></span>

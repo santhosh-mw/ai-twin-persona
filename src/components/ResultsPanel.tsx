@@ -32,9 +32,9 @@ function CommentModal({ isOpen, onClose, comment, personaName, personaAvatar, is
       >
         {/* Header */}
         <div className={`p-6 rounded-t-2xl text-white ${
-          comment.sentiment === 'positive' ? 'bg-gradient-to-r from-green-500 to-emerald-600' :
-          comment.sentiment === 'negative' ? 'bg-gradient-to-r from-red-500 to-rose-600' :
-          'bg-gradient-to-r from-gray-500 to-gray-600'
+          comment.sentiment === 'positive' ? 'bg-green-600' :
+          comment.sentiment === 'negative' ? 'bg-red-600' :
+          'bg-gray-600'
         } relative`}>
           <button
             onClick={onClose}
@@ -105,8 +105,8 @@ function CommentModal({ isOpen, onClose, comment, personaName, personaAvatar, is
           )}
 
           {isRealReaction && (
-            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-xs text-blue-800">
+            <div className="p-3 bg-aqua-50 border border-aqua-200 rounded-lg">
+              <p className="text-xs text-aqua-800">
                 <strong>Note:</strong> This is a real reaction found through web research of similar posts and announcements.
               </p>
             </div>
@@ -163,9 +163,9 @@ export default function ResultsPanel({ verdict, content }: Props) {
   };
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow-xl border border-blue-100 animate-fade-in-up">
-      <h2 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2">
-        <svg className="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 animate-fade-in-up">
+      <h2 className="text-xl font-bold mb-4 text-gray-900 flex items-center gap-2">
+        <svg className="w-6 h-6 text-aqua" fill="currentColor" viewBox="0 0 20 20">
           <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
           <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
         </svg>
@@ -178,21 +178,21 @@ export default function ResultsPanel({ verdict, content }: Props) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="p-5 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border-2 border-blue-200 hover:shadow-lg transition-all duration-300 transform hover:scale-105 animate-fade-in-up">
-          <div className="text-4xl font-bold text-blue-600 mb-1">
+        <div className="p-5 bg-aqua-50 rounded-lg border border-aqua-200 hover:shadow-md transition-all duration-300 animate-fade-in-up">
+          <div className="text-4xl font-bold text-aqua mb-1">
             {verdict.acceptanceRate.toFixed(1)}%
           </div>
           <div className="text-sm text-gray-700 font-medium">Acceptance Rate</div>
         </div>
         
-        <div className="p-5 bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl border-2 border-amber-200 hover:shadow-lg transition-all duration-300 transform hover:scale-105 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+        <div className="p-5 bg-amber-50 rounded-lg border border-amber-200 hover:shadow-md transition-all duration-300 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
           <div className="text-4xl font-bold text-amber-600 mb-1">
             {verdict.confusionThemes.length}
           </div>
           <div className="text-sm text-gray-700 font-medium">Confusion Themes</div>
         </div>
         
-        <div className="p-5 bg-gradient-to-br from-red-50 to-red-100 rounded-xl border-2 border-red-200 hover:shadow-lg transition-all duration-300 transform hover:scale-105 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+        <div className="p-5 bg-red-50 rounded-lg border border-red-200 hover:shadow-md transition-all duration-300 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           <div className="text-4xl font-bold text-red-600 mb-1">
             {verdict.riskNotes.length}
           </div>
@@ -230,7 +230,7 @@ export default function ResultsPanel({ verdict, content }: Props) {
             return (
               <div 
                 key={response.personaId} 
-                className="p-4 border-2 border-gray-200 rounded-xl bg-gradient-to-r from-white to-gray-50 hover:shadow-lg transition-all duration-300 hover:scale-102 animate-slide-in-right"
+                className="p-4 border border-gray-200 rounded-lg bg-white hover:shadow-md transition-all duration-300 animate-slide-in-right"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <div className="flex items-start gap-3 mb-3">
@@ -301,7 +301,7 @@ export default function ResultsPanel({ verdict, content }: Props) {
       {verdict.similarPostReactions && verdict.similarPostReactions.length > 0 && (
         <div className="mt-6 pt-6 border-t-2 border-gray-300">
           <h3 className="font-semibold mb-3 flex items-center gap-2">
-            <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-aqua" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             Real Reactions to Similar Posts
@@ -312,7 +312,7 @@ export default function ResultsPanel({ verdict, content }: Props) {
               <div
                 key={idx}
                 onClick={() => openCommentModal(reaction, undefined, undefined, true, reaction.source)}
-                className="flex items-start gap-3 p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border border-blue-200 hover:shadow-md transition-all cursor-pointer hover:scale-[1.02]"
+                className="flex items-start gap-3 p-3 bg-aqua-50 rounded-lg border border-aqua-200 hover:shadow-md transition-all cursor-pointer"
               >
                 <div className="flex-shrink-0 mt-1">
                   {getPlatformIcon(reaction.platform)}
@@ -332,7 +332,7 @@ export default function ResultsPanel({ verdict, content }: Props) {
                   {reaction.source && (
                     <p className="text-xs text-gray-500 mt-1 italic">{reaction.source}</p>
                   )}
-                  <p className="text-xs text-blue-600 mt-2 font-medium">Click to view details →</p>
+                  <p className="text-xs text-aqua mt-2 font-medium">Click to view details →</p>
                 </div>
               </div>
             ))}

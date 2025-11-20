@@ -105,42 +105,35 @@ export default function HistoryPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen p-8 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-        <div className="max-w-7xl mx-auto">
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="animate-pulse text-center">Loading...</div>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="min-h-screen p-8 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="max-w-7xl mx-auto">
-        <header className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                History & Testing
-              </h1>
-              <p className="text-gray-700">
-                View past results, browse personas, and test content with individual personas
-              </p>
-            </div>
-            <Link
-              href="/"
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all"
-            >
-              ← Back to Main
-            </Link>
-          </div>
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Page Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            History & Testing
+          </h1>
+          <p className="text-gray-600">
+            View past results, browse personas, and test content with individual personas
+          </p>
+        </div>
 
-          {/* Tabs */}
-          <div className="flex gap-2 bg-white p-1 rounded-lg shadow-md">
+        {/* Tabs */}
+        <div className="mb-6">
+          <div className="flex gap-2 bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
             <button
               onClick={() => setActiveTab('results')}
               className={`flex-1 px-4 py-2 rounded-md transition-all duration-300 font-medium ${
                 activeTab === 'results'
-                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                  ? 'bg-aqua text-white shadow-sm'
                   : 'bg-transparent text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -150,7 +143,7 @@ export default function HistoryPage() {
               onClick={() => setActiveTab('personas')}
               className={`flex-1 px-4 py-2 rounded-md transition-all duration-300 font-medium ${
                 activeTab === 'personas'
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-aqua text-white shadow-sm'
                   : 'bg-transparent text-gray-700 hover:bg-gray-100'
               }`}
             >
@@ -160,14 +153,14 @@ export default function HistoryPage() {
               onClick={() => setActiveTab('test')}
               className={`flex-1 px-4 py-2 rounded-md transition-all duration-300 font-medium ${
                 activeTab === 'test'
-                  ? 'bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg'
+                  ? 'bg-aqua text-white shadow-sm'
                   : 'bg-transparent text-gray-700 hover:bg-gray-100'
               }`}
             >
               Single Persona Test
             </button>
           </div>
-        </header>
+        </div>
 
         {/* Results Tab */}
         {activeTab === 'results' && (
@@ -181,10 +174,10 @@ export default function HistoryPage() {
                 {results.map(result => (
                   <div
                     key={result._id}
-                    className={`bg-white p-4 rounded-xl shadow-lg border-2 transition-all cursor-pointer ${
+                    className={`bg-white p-4 rounded-lg shadow-sm border transition-all cursor-pointer ${
                       selectedResult?._id === result._id
-                        ? 'border-blue-500 shadow-xl'
-                        : 'border-gray-200 hover:border-blue-300'
+                        ? 'border-aqua shadow-md'
+                        : 'border-gray-200 hover:border-aqua'
                     }`}
                     onClick={() => setSelectedResult(result)}
                   >
@@ -197,7 +190,7 @@ export default function HistoryPage() {
                           {new Date(result.createdAt).toLocaleString()}
                         </p>
                         <div className="flex gap-3 text-sm">
-                          <span className="text-blue-600 font-semibold">
+                          <span className="text-aqua font-semibold">
                             {result.verdict.acceptanceRate.toFixed(1)}% Acceptance
                           </span>
                           <span className="text-gray-600">
@@ -251,7 +244,7 @@ export default function HistoryPage() {
                         placeholder="Search by name, occupation, or bio..."
                         value={personaSearch}
                         onChange={(e) => setPersonaSearch(e.target.value)}
-                        className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aqua focus:border-aqua"
                       />
                     </div>
                     <div>
@@ -261,7 +254,7 @@ export default function HistoryPage() {
                       <select
                         value={selectedPanelFilter}
                         onChange={(e) => setSelectedPanelFilter(e.target.value)}
-                        className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aqua focus:border-aqua"
                       >
                         <option value="all">All Panels ({personas.length})</option>
                         {uniquePanels.map(panel => (
@@ -310,7 +303,7 @@ export default function HistoryPage() {
                           e.stopPropagation();
                           handleSinglePersonaTest(persona);
                         }}
-                        className="w-full px-3 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-700 transition-all"
+                        className="w-full px-3 py-2 bg-aqua text-white rounded-lg text-sm hover:bg-aqua-600 transition-all"
                       >
                         Test with this Persona
                       </button>
@@ -318,7 +311,7 @@ export default function HistoryPage() {
                   ))}
                 </div>
                 {filteredPersonas.length === 0 && personas.length > 0 && (
-                  <div className="bg-white p-8 rounded-xl shadow-lg text-center">
+                  <div className="bg-white p-8 rounded-lg shadow-sm text-center border border-gray-200">
                     <p className="text-gray-600">No personas match your search criteria.</p>
                   </div>
                 )}
@@ -332,7 +325,7 @@ export default function HistoryPage() {
           <div className="space-y-6">
             {testPersona ? (
               <>
-                <div className="bg-white p-6 rounded-xl shadow-lg border-2 border-green-200">
+                <div className="bg-white p-6 rounded-lg shadow-sm border border-aqua-200">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-4">
                       <div className="text-5xl">{testPersona.avatar}</div>
@@ -367,11 +360,11 @@ export default function HistoryPage() {
                 )}
               </>
             ) : (
-              <div className="bg-white p-8 rounded-xl shadow-lg text-center">
+              <div className="bg-white p-8 rounded-lg shadow-sm text-center border border-gray-200">
                 <p className="text-gray-600 mb-4">Select a persona to test with</p>
                 <button
                   onClick={() => setActiveTab('personas')}
-                  className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all"
+                  className="px-6 py-3 bg-aqua text-white rounded-lg hover:bg-aqua-600 transition-all shadow-sm"
                 >
                   Browse Personas
                 </button>
@@ -379,16 +372,16 @@ export default function HistoryPage() {
             )}
           </div>
         )}
-      </div>
 
-      {/* Persona Detail Modal */}
-      {selectedPersona && (
-        <PersonaDetailModal 
-          persona={selectedPersona} 
-          onClose={() => setSelectedPersona(null)} 
-        />
-      )}
-    </main>
+        {/* Persona Detail Modal */}
+        {selectedPersona && (
+          <PersonaDetailModal 
+            persona={selectedPersona} 
+            onClose={() => setSelectedPersona(null)} 
+          />
+        )}
+      </div>
+    </div>
   );
 }
 
