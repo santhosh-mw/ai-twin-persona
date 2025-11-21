@@ -317,10 +317,10 @@ export default function ResultsPanel({ verdict, content }: Props) {
                 <div className="flex-shrink-0 mt-1">
                   {getPlatformIcon(reaction.platform)}
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <span className="text-xs font-semibold text-gray-700 capitalize">{reaction.platform}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${
+                    <span className={`text-xs px-2 py-0.5 rounded-full flex-shrink-0 ${
                       reaction.sentiment === 'positive' ? 'bg-green-100 text-green-700' :
                       reaction.sentiment === 'negative' ? 'bg-red-100 text-red-700' :
                       'bg-gray-100 text-gray-700'
@@ -328,9 +328,9 @@ export default function ResultsPanel({ verdict, content }: Props) {
                       {reaction.sentiment}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-800 line-clamp-2">{reaction.comment}</p>
+                  <p className="text-sm text-gray-800 line-clamp-2 break-words overflow-hidden text-ellipsis">{reaction.comment}</p>
                   {reaction.source && (
-                    <p className="text-xs text-gray-500 mt-1 italic">{reaction.source}</p>
+                    <p className="text-xs text-gray-500 mt-1 italic truncate">{reaction.source}</p>
                   )}
                   <p className="text-xs text-aqua mt-2 font-medium">Click to view details →</p>
                 </div>
